@@ -11,7 +11,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 
 # Disable Oh My Zsh theme
-ZSH_THEME="catppuccin"
+ZSH_THEME=""
 
 # Prompt colors
 catppuccin_blue="#89b4fa"
@@ -22,22 +22,35 @@ catppuccin_mauve="#cba6f7"
 catppuccin_teal="#94e2d5"
 
 # Top line: show current directory only
-PROMPT='%F{${catppuccin_blue}}%~%f
-%F{${catppuccin_pink}}❱%f '
+# PROMPT='%F{${catppuccin_blue}}%~%f
+# %F{${catppuccin_pink}}❱%f '
+#
+# # Right prompt: show current time
+# RPROMPT="%F{${catppuccin_mauve}}%*%f"
+#
+# # Git branch display customization
+# ZSH_THEME_GIT_PROMPT_PREFIX=" %F{${catppuccin_teal}}("
+# ZSH_THEME_GIT_PROMPT_SUFFIX=")%f"
+# ZSH_THEME_GIT_PROMPT_DIRTY="%F{${catppuccin_red}}✗%f"
+# ZSH_THEME_GIT_PROMPT_CLEAN="%F{${catppuccin_green}}✔%f"
+PROMPT='%F{${catppuccin_blue}}%~%f${vcs_info_msg_0_}
+%F{${catppuccin_pink}}›%f '
 
-# Right prompt: show current time
 RPROMPT="%F{${catppuccin_mauve}}%*%f"
 
-# Git branch display customization
-ZSH_THEME_GIT_PROMPT_PREFIX=" %F{${catppuccin_teal}}("
+ZSH_THEME_GIT_PROMPT_PREFIX="%F{${catppuccin_teal}}("
 ZSH_THEME_GIT_PROMPT_SUFFIX=")%f"
 ZSH_THEME_GIT_PROMPT_DIRTY="%F{${catppuccin_red}}✗%f"
 ZSH_THEME_GIT_PROMPT_CLEAN="%F{${catppuccin_green}}✔%f"
 
-# Enable git info
 autoload -Uz vcs_info
 precmd() { vcs_info }
 setopt prompt_subst
+
+# Enable git info
+# autoload -Uz vcs_info
+# precmd() { vcs_info }
+# setopt prompt_subst
 PROMPT+='${vcs_info_msg_0_}'
 
 
